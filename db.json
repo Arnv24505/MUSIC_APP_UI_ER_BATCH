@@ -1,0 +1,165 @@
+{
+  "songs": [
+    {
+      "id": "song-1",
+      "title": "Midnight Horizon",
+      "artistId": "artist-1",
+      "artist": "Aurora Echo",
+      "albumId": "album-1",
+      "album": "Neon Skies",
+      "genre": "Electronic",
+      "tags": ["Focus", "Relax"],
+      "year": 2025,
+      "duration": 215,
+      "coverUrl": "https://picsum.photos/seed/song1/400/400",
+      "streamUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "playCount": 42,
+      "lastPlayed": "2026-12-28T18:30:00Z"
+    },
+    {
+      "id": "song-2",
+      "title": "Pulse Runner",
+      "artistId": "artist-2",
+      "artist": "Kinetix",
+      "albumId": "album-2",
+      "album": "Velocity",
+      "genre": "Synthwave",
+      "tags": ["Workout"],
+      "year": 2025,
+      "duration": 198,
+      "coverUrl": "https://picsum.photos/seed/song2/400/400",
+      "streamUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      "playCount": 65,
+      "lastPlayed": "2026-12-29T09:15:00Z"
+    },
+    {
+      "id": "song-3",
+      "title": "Rainy Window",
+      "artistId": "artist-3",
+      "artist": "Lofi Harbor",
+      "albumId": "album-3",
+      "album": "Quiet Hours",
+      "genre": "Lo-Fi",
+      "tags": ["Focus", "Relax"],
+      "year": 2024,
+      "duration": 184,
+      "coverUrl": "https://picsum.photos/seed/song3/400/400",
+      "streamUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      "playCount": 31,
+      "lastPlayed": "2026-12-27T21:00:00Z"
+    },
+    {
+      "id": "song-4",
+      "title": "Solar Flare",
+      "artistId": "artist-1",
+      "artist": "Aurora Echo",
+      "albumId": "album-1",
+      "album": "Neon Skies",
+      "genre": "Electronic",
+      "tags": ["Workout", "Focus"],
+      "year": 2025,
+      "duration": 226,
+      "coverUrl": "https://picsum.photos/seed/song4/400/400",
+      "streamUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+      "playCount": 19,
+      "lastPlayed": "2026-12-26T14:20:00Z"
+    },
+    {
+      "id": "song-5",
+      "title": "Morning Brew",
+      "artistId": "artist-3",
+      "artist": "Lofi Harbor",
+      "albumId": "album-3",
+      "album": "Quiet Hours",
+      "genre": "Lo-Fi",
+      "tags": ["Relax", "Focus"],
+      "year": 2024,
+      "duration": 172,
+      "coverUrl": "https://picsum.photos/seed/song5/400/400",
+      "streamUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+      "playCount": 54,
+      "lastPlayed": "2026-12-29T08:00:00Z"
+    },
+    {
+      "id": "song-6",
+      "title": "Sprint Mode",
+      "artistId": "artist-2",
+      "artist": "Kinetix",
+      "albumId": "album-2",
+      "album": "Velocity",
+      "genre": "Synthwave",
+      "tags": ["Workout"],
+      "year": 2025,
+      "duration": 205,
+      "coverUrl": "https://picsum.photos/seed/song6/400/400",
+      "streamUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
+      "playCount": 27,
+      "lastPlayed": "2026-12-25T16:45:00Z"
+    }
+  ],
+  "albums": [
+    {
+      "id": "album-1",
+      "title": "Neon Skies",
+      "artistId": "artist-1",
+      "artist": "Aurora Echo",
+      "year": 2025,
+      "coverUrl": "https://picsum.photos/seed/album1/400/400"
+    },
+    {
+      "id": "album-2",
+      "title": "Velocity",
+      "artistId": "artist-2",
+      "artist": "Kinetix",
+      "year": 2025,
+      "coverUrl": "https://picsum.photos/seed/album2/400/400"
+    },
+    {
+      "id": "album-3",
+      "title": "Quiet Hours",
+      "artistId": "artist-3",
+      "artist": "Lofi Harbor",
+      "year": 2024,
+      "coverUrl": "https://picsum.photos/seed/album3/400/400"
+    }
+  ],
+  "artists": [
+    {
+      "id": "artist-1",
+      "name": "Aurora Echo",
+      "bio": "Ambient and electronic producer crafting atmospheric soundscapes for deep focus and late-night drives.",
+      "imageUrl": "https://picsum.photos/seed/artist1/400/400",
+      "followers": 12400
+    },
+    {
+      "id": "artist-2",
+      "name": "Kinetix",
+      "bio": "High-energy synthwave duo blending retro analog arpeggios with modern workout beats.",
+      "imageUrl": "https://picsum.photos/seed/artist2/400/400",
+      "followers": 9800
+    },
+    {
+      "id": "artist-3",
+      "name": "Lofi Harbor",
+      "bio": "Chill instrumental beats inspired by coastal rain, warm vinyl crackle, and quiet study sessions.",
+      "imageUrl": "https://picsum.photos/seed/artist3/400/400",
+      "followers": 18200
+    }
+  ],
+  "playlists": [
+    {
+      "id": "playlist-1",
+      "name": "Deep Focus",
+      "description": "Calm electronic and lo-fi tracks for coding and study.",
+      "songIds": ["song-1", "song-3", "song-5"]
+    },
+    {
+      "id": "playlist-2",
+      "name": "Cardio Boost",
+      "description": "Fast-paced synthwave for running and gym sessions.",
+      "songIds": ["song-2", "song-6"]
+    }
+  ],
+  "likedSongs": ["song-1", "song-2"],
+  "likedAlbums": ["album-1"]
+}
