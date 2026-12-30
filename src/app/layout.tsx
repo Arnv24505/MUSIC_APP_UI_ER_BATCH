@@ -27,8 +27,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="dark"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("pulsestream-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){console.error("Unable to restore the saved theme preference.",e)}})()`,
+          }}
+        />
+      </head>
       <body className="h-full flex flex-col overflow-hidden">
         <Suspense fallback={null}>
           <StoreProvider>
