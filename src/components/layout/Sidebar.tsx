@@ -25,7 +25,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-60 shrink-0 border-r border-white/10 bg-[var(--surface)] p-4 flex flex-col gap-6">
+    <aside className="w-60 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] p-4 flex flex-col gap-6">
       <Link href="/" className="flex items-center gap-2.5 px-2 py-1">
         <Music2 className="h-6 w-6 text-[var(--accent)]" />
         <span className="text-lg font-bold tracking-tight">PulseStream</span>
@@ -42,7 +42,7 @@ export function Sidebar() {
               className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                 isActive
                   ? "bg-[var(--accent)] text-white"
-                  : "text-[var(--muted)] hover:bg-white/5 hover:text-[var(--foreground)]"
+                  : "text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--foreground)]"
               }`}
             >
               <Icon className="h-4 w-4" />
