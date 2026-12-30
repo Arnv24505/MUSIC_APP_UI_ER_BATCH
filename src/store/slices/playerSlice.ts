@@ -1,10 +1,13 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { RepeatMode, Song } from "@/types/music";
 
+export type PlayerStatus = "idle" | "playing" | "paused";
+
 export interface PlayerState {
   currentSong: Song | null;
   queue: Song[];
   isPlaying: boolean;
+  status: PlayerStatus;
   volume: number;
   isMuted: boolean;
   shuffle: boolean;
@@ -16,6 +19,7 @@ const initialState: PlayerState = {
   currentSong: null,
   queue: [],
   isPlaying: false,
+  status: "idle",
   volume: 0.8,
   isMuted: false,
   shuffle: false,
@@ -27,9 +31,17 @@ const playerSlice = createSlice({
   name: "player",
   initialState,
   reducers: {
+    // Shared play action required by the task sheet
+    play(state, action: PayloadAction<Song>) {
+      state.currentSong = action.payload;
+      state.isPlaying = true;
+      state.status = "playing";
+    },
+    // Kept for backwards compatibility with existing imports
     playSong(state, action: PayloadAction<Song>) {
       state.currentSong = action.payload;
       state.isPlaying = true;
+      state.status = "playing";
     },
     setQueue(state, action: PayloadAction<Song[]>) {
       state.queue = action.payload;
@@ -40,10 +52,16 @@ const playerSlice = createSlice({
     togglePlay(state) {
       if (state.currentSong) {
         state.isPlaying = !state.isPlaying;
+        state.status = state.isPlaying ? "playing" : "paused";
       }
     },
     setPlaying(state, action: PayloadAction<boolean>) {
       state.isPlaying = action.payload;
+      state.status = action.payload
+        ? "playing"
+        : state.currentSong
+          ? "paused"
+          : "idle";
     },
     setVolume(state, action: PayloadAction<number>) {
       state.volume = Math.max(0, Math.min(1, action.payload));
@@ -69,6 +87,7 @@ const playerSlice = createSlice({
 });
 
 export const {
+  play,
   playSong,
   setQueue,
   addToQueue,
