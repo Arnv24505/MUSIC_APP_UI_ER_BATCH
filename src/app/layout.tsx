@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("pulsestream-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){console.error("Unable to restore the saved theme preference.",e)}})()`,
+            __html: `(function(){try{var raw=localStorage.getItem("pulsestream-theme");if(!raw)return;var p;try{p=JSON.parse(raw)}catch(e){p=raw}var m=typeof p==="string"?p:p&&p.mode;if(m==="light"||m==="dark"){document.documentElement.dataset.theme=m;var c=p&&typeof p==="object"?p.accentColor:null;if(typeof c==="string"&&/^#[0-9a-fA-F]{6}$/.test(c))document.documentElement.style.setProperty("--accent",c)}}catch(e){console.error("Unable to restore the saved theme preference.",e)}})()`,
           }}
         />
       </head>
