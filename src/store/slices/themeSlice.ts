@@ -3,12 +3,12 @@ import type { ThemeMode } from "@/types/music";
 
 export interface ThemeState {
   mode: ThemeMode;
-  accentColor: string;
+  accentColor: string | null;
 }
 
 const initialState: ThemeState = {
   mode: "dark",
-  accentColor: "#6366f1",
+  accentColor: null,
 };
 
 const themeSlice = createSlice({

@@ -1,45 +1,36 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setPlaying, setVolume, toggleMute, togglePlay } from "@/store/slices/playerSlice";
+import { audioService } from "@/services/audioService";
 
 export function PlayerBar() {
   const dispatch = useAppDispatch();
   const { currentSong, isPlaying, volume, isMuted } = useAppSelector(
     (state) => state.player
   );
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    audio.volume = isMuted ? 0 : volume;
+    audioService.setVolume(isMuted ? 0 : volume);
   }, [volume, isMuted]);
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !currentSong) return;
-
-    if (audio.src !== currentSong.streamUrl) {
-      audio.src = currentSong.streamUrl;
-    }
+    if (!currentSong) return;
 
     if (isPlaying) {
-      audio.play().catch(() => {
+        audioService.play(currentSong.streamUrl).catch((err) => {
+        console.error("Audio play error:", err);
         dispatch(setPlaying(false));
       });
     } else {
-      audio.pause();
+      audioService.pause();
     }
   }, [currentSong, isPlaying, dispatch]);
 
   return (
     <footer className="h-20 shrink-0 border-t border-white/10 bg-[var(--surface)] px-6 flex items-center justify-between gap-4">
-      <audio ref={audioRef} crossOrigin="anonymous" />
-
       <div className="min-w-0 flex-1">
         {currentSong ? (
           <div className="flex items-center gap-3">
