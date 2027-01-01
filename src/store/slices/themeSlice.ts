@@ -18,12 +18,20 @@ const themeSlice = createSlice({
     setThemeMode(state, action: PayloadAction<ThemeMode>) {
       state.mode = action.payload;
     },
-    setAccentColor(state, action: PayloadAction<string>) {
+    setAccentColor(state, action: PayloadAction<string | null>) {
       state.accentColor = action.payload;
+    },
+    setThemePreferences(
+      state,
+      action: PayloadAction<Pick<ThemeState, "mode" | "accentColor">>,
+    ) {
+      state.mode = action.payload.mode;
+      state.accentColor = action.payload.accentColor;
     },
   },
 });
 
-export const { setThemeMode, setAccentColor } = themeSlice.actions;
+export const { setThemeMode, setAccentColor, setThemePreferences } =
+  themeSlice.actions;
 
 export default themeSlice.reducer;
